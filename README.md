@@ -268,7 +268,7 @@ GitHub repository
 │   └── exposes /api/*
 │
 └── Render Static Site: rag-assistant-frontend
-    ├── runs npm ci && npm run build
+    ├── runs npm install && npm run build
     └── publishes frontend/dist
 ```
 
