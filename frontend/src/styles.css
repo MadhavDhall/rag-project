@@ -3,15 +3,108 @@
 
 @theme {
   --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-paper: #f7f6f2;
+  --color-sidebar: #efeee8;
+  --color-surface: #fbfaf7;
+  --color-forest: #244c3a;
+  --color-forest-deep: #193d2e;
+  --color-ink: #252923;
+  --color-muted: #777b73;
+  --color-line: #e4e2da;
+  --color-tint: #dce7de;
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    border-color: #e4e2da;
+  }
+
   body {
     min-width: 320px;
-    background: #ffffff;
-    color: #1d2433;
+    background: #f7f6f2;
+    color: #252923;
     font-family: var(--font-sans);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  ::selection {
+    background: #dce7de;
+    color: #193d2e;
+  }
+}
+
+@layer components {
+  .editorial-markdown {
+    color: #252923;
+    line-height: 1.75;
+  }
+
+  .editorial-markdown h1,
+  .editorial-markdown h2,
+  .editorial-markdown h3 {
+    color: #193d2e;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .editorial-markdown h1 { font-size: 1.45rem; margin: 1.5rem 0 0.7rem; }
+  .editorial-markdown h2 { font-size: 1.2rem; margin: 1.35rem 0 0.6rem; }
+  .editorial-markdown h3 { font-size: 1.05rem; margin: 1.1rem 0 0.45rem; }
+  .editorial-markdown p { margin: 0.7rem 0; }
+  .editorial-markdown ul,
+  .editorial-markdown ol { margin: 0.7rem 0; padding-left: 1.35rem; }
+  .editorial-markdown li { margin: 0.3rem 0; padding-left: 0.2rem; }
+  .editorial-markdown blockquote {
+    margin: 1rem 0;
+    border-left: 3px solid #244c3a;
+    padding: 0.25rem 0 0.25rem 1rem;
+    color: #777b73;
+    font-style: italic;
+  }
+  .editorial-markdown code:not(pre code) {
+    border-radius: 0.3rem;
+    background: #dce7de;
+    padding: 0.12rem 0.35rem;
+    color: #193d2e;
+    font-size: 0.9em;
+  }
+  .editorial-markdown pre {
+    margin: 1rem 0;
+    overflow-x: auto;
+    border-radius: 0.65rem;
+    background: #193d2e;
+    padding: 1rem;
+    color: #f7f6f2;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+  .editorial-markdown table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+  }
+  .editorial-markdown th,
+  .editorial-markdown td {
+    border: 1px solid #e4e2da;
+    padding: 0.55rem 0.7rem;
+    text-align: left;
+  }
+  .editorial-markdown th {
+    background: #efeee8;
+    color: #193d2e;
+    font-weight: 700;
   }
 }
