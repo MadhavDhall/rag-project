@@ -8,6 +8,7 @@ class Settings(BaseSettings):
 
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.5-flash-lite"
+    frontend_origin: str = "http://localhost:5173"
     hf_token: str = ""
     hf_embedding_model: str = "BAAI/bge-small-en-v1.5"
     upload_dir: str = "./storage/uploads"

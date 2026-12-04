@@ -39,6 +39,11 @@ type ApiPayload = {
 
 const STORAGE_KEY = "rag-chat-conversations";
 const CHAT_TIMEOUT_MS = 60_000;
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
+
+function apiUrl(path: string): string {
+  return `${API_BASE_URL}${path}`;
+}
 
 const newConversation = (): Conversation => ({
   id: crypto.randomUUID(),
@@ -127,7 +132,7 @@ export default function App() {
       (conversation.documents ?? []).map(async (document) => {
         await deleteDocument(document.documentId);
         const params = new URLSearchParams({ conversation_id: conversationId });
-        await fetch(`/api/documents/${encodeURIComponent(document.documentId)}?${params}`, { method: "DELETE" });
+        await fetch(apiUrl(`/api/documents/${encodeURIComponent(document.documentId)}?${params}`), { method: "DELETE" });
       }),
     );
 
@@ -145,7 +150,7 @@ export default function App() {
   const removeDocument = async (documentId: string) => {
     try {
       const params = new URLSearchParams({ conversation_id: activeConversation.id });
-      const response = await fetch(`/api/documents/${encodeURIComponent(documentId)}?${params}`, { method: "DELETE" });
+        const response = await fetch(apiUrl(`/api/documents/${encodeURIComponent(documentId)}?${params}`), { method: "DELETE" });
       const contentType = response.headers.get("content-type") ?? "";
       const payload = contentType.includes("application/json")
         ? (await response.json() as ApiPayload)
@@ -172,7 +177,7 @@ export default function App() {
       const formData = new FormData();
       formData.append("conversation_id", activeConversation.id);
       formData.append("file", file);
-      const response = await fetch("/api/documents/upload", { method: "POST", body: formData });
+      const response = await fetch(apiUrl("/api/documents/upload"), { method: "POST", body: formData });
       const contentType = response.headers.get("content-type") ?? "";
       const payload = contentType.includes("application/json")
         ? (await response.json() as { document_id?: string; filename?: string; chunks?: number; pages?: number; ocr_used?: boolean } & ApiPayload)
@@ -232,7 +237,7 @@ export default function App() {
         formData.append("files", document.blob, document.filename);
       }
 
-      const response = await fetch("/api/chat/stream", {
+      const response = await fetch(apiUrl("/api/chat/stream"), {
         method: "POST",
         signal: controller.signal,
         body: formData,

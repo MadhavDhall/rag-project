@@ -114,6 +114,19 @@ For scanned PDFs and image OCR on macOS, install the Tesseract command-line tool
 brew install tesseract
 ```
 
+## Deployment outline
+
+The repository includes a [`render.yaml`](./render.yaml) blueprint for a separate Render backend service and frontend static site.
+
+Before deploying:
+
+1. Set `GEMINI_API_KEY` and `HF_TOKEN` as secret environment variables on the backend service.
+2. Set `FRONTEND_ORIGIN` on the backend to the deployed frontend URL.
+3. Set `VITE_API_BASE_URL` on the frontend to the deployed backend URL, then trigger a new frontend build.
+4. Install Tesseract in the backend runtime if OCR for scanned PDFs and images is required.
+
+The current Chroma index and temporary upload directory use the instance filesystem. On hosted platforms with ephemeral disks, indexed documents can be lost after a restart or redeploy. This is acceptable for the local-first MVP; durable hosted usage requires a persistent disk or managed vector storage before production rollout.
+
 ## RAG flow
 
 1. A user uploads a PDF or image; the original file is saved in browser IndexedDB.
@@ -146,5 +159,5 @@ If no relevant document context is found, Gemini may answer as a normal assistan
 
 The local MVP is implemented: FastAPI health/chat endpoints, Gemini streaming, React/Tailwind chat UI, multiple browser-local conversations, IndexedDB document storage, PDF/image ingestion, OCR fallback, lightweight Hugging Face embeddings, ChromaDB retrieval, visual Gemini attachments, source references, document removal, and timeout/error handling.
 
-The next milestones are automated coverage, production deployment configuration, persistent vector-index strategy for hosted environments, authentication, and further UI polish.
+The local MVP and deployment baseline are complete. Remaining production upgrades are durable hosted vector storage, authentication, rate limiting, and broader end-to-end/browser test coverage.
 

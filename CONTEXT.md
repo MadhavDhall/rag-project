@@ -119,6 +119,8 @@ The local MVP is implemented:
 - Per-conversation document list and document removal
 - Direct Gemini visual attachments for uploaded images and PDFs
 - Backend syntax validation and frontend production build passing
+- Render blueprint with separate backend and frontend services
+- Configurable `FRONTEND_ORIGIN` and `VITE_API_BASE_URL` for hosted deployment
 
-The next milestones are automated coverage, Render deployment configuration, a persistent vector-index strategy for hosted environments, authentication, and further UI polish.
+The local MVP and deployment baseline are complete. Remaining production milestones are durable hosted vector storage, authentication, rate limiting, and broader end-to-end/browser coverage.
 
