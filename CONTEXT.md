@@ -263,15 +263,15 @@ The services are separate. Render uses the same repository but runs each service
 Exact Render commands:
 
 ```text
-Backend runtime:  Docker
-Backend Dockerfile: backend/Dockerfile
-Backend context:  .
+Backend runtime:  Python
+Backend build:    python -m pip install -r backend/requirements.txt
+Backend start:    python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
 Backend health:   /api/health
 Frontend build:   cd frontend && npm install && npm run build
 Frontend publish: frontend/dist
 ```
 
-The frontend is a Static Site and does not need a start command. The backend uses Docker because Render's native Python runtime cannot install Tesseract with `apt-get` during the build. The Dockerfile installs Tesseract and starts Uvicorn using Render's `PORT` variable.
+The frontend is a Static Site and does not need a start command. The backend uses Render's native Python runtime so it can stay on the free plan. Do not add `apt-get` to the Python build command: Render's native build filesystem is read-only. Tesseract OCR is therefore optional on this deployment; scanned documents without extractable text remain available for Gemini visual analysis but have no searchable OCR chunks.
 
 Backend Render variables:
 
@@ -292,7 +292,7 @@ Deploy backend first, set the frontend API URL, deploy the frontend, then set th
 Render caveats:
 
 - The current filesystem and Chroma directory are not durable.
-- Tesseract must be installed in the backend runtime for OCR.
+- Native free Render does not include the Tesseract executable; use Docker or another system-package-capable runtime when searchable OCR for scanned documents is required.
 - Free services can sleep and make the first request slow.
 - Treat the hosted version as demo/personal-use until durable storage and authentication exist.
 

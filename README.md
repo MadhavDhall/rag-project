@@ -282,13 +282,13 @@ Backend web service:
 
 ```text
 Root Directory:    .
-Runtime:           Docker
-Dockerfile Path:   backend/Dockerfile
-Docker Context:    .
+Runtime:           Python
+Build Command:     python -m pip install -r backend/requirements.txt
+Start Command:     python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
 Health Check Path: /api/health
 ```
 
-The backend uses Docker because Render's native Python build environment has a read-only filesystem for `apt-get`. [`backend/Dockerfile`](./backend/Dockerfile) installs the Tesseract executable, Python dependencies, and starts Uvicorn using Render's `PORT` environment variable. Do not enter a native Python build/start command for the backend when using the Blueprint.
+The free native Python service does not install system packages. `pytesseract` remains in the dependency list, but the Tesseract executable is optional at runtime. Selectable-text PDFs, normal chat, embeddings, retrieval, and Gemini visual attachments work without it. Scanned PDFs and image OCR require a runtime with Tesseract installed; otherwise those files are retained for visual analysis but produce zero searchable OCR chunks.
 
 Frontend static site:
 
@@ -332,7 +332,7 @@ Deployment sequence:
 - The free/ephemeral filesystem is not durable storage.
 - Chroma indexes may disappear after a restart or redeploy.
 - Temporary uploaded files are intentionally deleted after processing.
-- Tesseract must be installed in the backend runtime if OCR is required.
+- Native free Render does not include the Tesseract executable, so scanned-document OCR is unavailable there unless the backend moves to Docker or another runtime with system packages.
 - Free services may sleep when inactive, so the first request can be slow.
 
 For production, add durable storage for uploaded files and the vector index before enabling multi-user accounts or multiple backend replicas.

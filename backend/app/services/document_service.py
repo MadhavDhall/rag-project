@@ -56,10 +56,6 @@ class DocumentService:
             target.unlink(missing_ok=True)
             raise DocumentProcessingError(f"Could not process {filename}: {error}") from error
 
-        if not any(page.text.strip() for page in pages) and extension == ".pdf":
-            raise DocumentProcessingError(
-                "No readable text was found. Check that the file contains text or install Tesseract OCR."
-            )
         return StoredDocument(document_id, filename, pages, target)
 
     @staticmethod
