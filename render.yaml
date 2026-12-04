@@ -21,7 +21,7 @@ services:
       - key: CHROMA_DIR
         value: ./storage/chroma
 
-  - type: static
+  - type: static_site
     name: rag-assistant-frontend
     buildCommand: cd frontend && npm install && npm run build
     staticPublishPath: frontend/dist
