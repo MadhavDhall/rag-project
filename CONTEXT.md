@@ -260,6 +260,18 @@ Known current validation:
 
 The services are separate. Render uses the same repository but runs each service's own build command and output directory.
 
+Exact Render commands:
+
+```text
+Backend build:    apt-get update && apt-get install -y tesseract-ocr && python -m pip install -r backend/requirements.txt
+Backend start:    python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+Backend health:   /api/health
+Frontend build:   npm ci --prefix frontend && npm run build --prefix frontend
+Frontend publish: frontend/dist
+```
+
+The frontend is a Static Site and does not need a start command. The backend is a Python Web Service and does need a start command.
+
 Backend Render variables:
 
 ```env

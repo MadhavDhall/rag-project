@@ -274,6 +274,29 @@ GitHub repository
 
 Render does not merge the folders into one application. The blueprint tells Render to build and run the backend and frontend independently, then the frontend calls the backend over HTTPS.
 
+### Exact Render commands
+
+If Render asks for manual service settings, use these values.
+
+Backend web service:
+
+```text
+Root Directory:    .
+Build Command:     apt-get update && apt-get install -y tesseract-ocr && python -m pip install -r backend/requirements.txt
+Start Command:     python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+Health Check Path: /api/health
+```
+
+Frontend static site:
+
+```text
+Root Directory:    .
+Build Command:     npm ci --prefix frontend && npm run build --prefix frontend
+Publish Directory:  frontend/dist
+```
+
+The frontend is a Static Site, so it has no start command. Render serves the generated `frontend/dist` files automatically. The backend is the only service that needs a start command.
+
 ### Render environment variables
 
 Set these on the backend service:
