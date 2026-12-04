@@ -1,0 +1,23 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/
+
+# Local application data
+storage/app.db
+storage/uploads/*
+storage/chroma/*
+!storage/uploads/.gitkeep
+!storage/chroma/.gitkeep
+
+# OS/editor files
+.DS_Store
+.idea/
+.vscode/settings.json
