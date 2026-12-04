@@ -282,16 +282,19 @@ Backend web service:
 
 ```text
 Root Directory:    .
-Build Command:     apt-get update && apt-get install -y tesseract-ocr && python -m pip install -r backend/requirements.txt
-Start Command:     python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+Runtime:           Docker
+Dockerfile Path:   backend/Dockerfile
+Docker Context:    .
 Health Check Path: /api/health
 ```
+
+The backend uses Docker because Render's native Python build environment has a read-only filesystem for `apt-get`. [`backend/Dockerfile`](./backend/Dockerfile) installs the Tesseract executable, Python dependencies, and starts Uvicorn using Render's `PORT` environment variable. Do not enter a native Python build/start command for the backend when using the Blueprint.
 
 Frontend static site:
 
 ```text
 Root Directory:    .
-Build Command:     npm ci --prefix frontend && npm run build --prefix frontend
+    Build Command:     cd frontend && npm install && npm run build
 Publish Directory:  frontend/dist
 ```
 

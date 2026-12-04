@@ -263,14 +263,15 @@ The services are separate. Render uses the same repository but runs each service
 Exact Render commands:
 
 ```text
-Backend build:    apt-get update && apt-get install -y tesseract-ocr && python -m pip install -r backend/requirements.txt
-Backend start:    python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+Backend runtime:  Docker
+Backend Dockerfile: backend/Dockerfile
+Backend context:  .
 Backend health:   /api/health
-Frontend build:   npm ci --prefix frontend && npm run build --prefix frontend
+Frontend build:   cd frontend && npm install && npm run build
 Frontend publish: frontend/dist
 ```
 
-The frontend is a Static Site and does not need a start command. The backend is a Python Web Service and does need a start command.
+The frontend is a Static Site and does not need a start command. The backend uses Docker because Render's native Python runtime cannot install Tesseract with `apt-get` during the build. The Dockerfile installs Tesseract and starts Uvicorn using Render's `PORT` variable.
 
 Backend Render variables:
 
